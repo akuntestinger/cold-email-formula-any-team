@@ -1,4 +1,10 @@
-"""Write the cold email formula entry to entry.txt."""
+"""Write the cold email formula entry to entry.txt.
+
+The entry is a single copy-paste-ready formula (<=1000 chars): subject
+variants, a personalised opener, body, one clear CTA, a short follow-up,
+and a swap guide explaining every placeholder. Validation runs before
+writing so a malformed entry fails loudly instead of shipping silently.
+"""
 
 import os
 from pathlib import Path
@@ -36,7 +42,11 @@ def checked_entry() -> str:
 
 
 def main() -> None:
+    # Output dir is injectable for local checks; /output is the runner default.
+    # mkdir is idempotent, so re-runs simply overwrite entry.txt in place.
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    if output_dir.exists() and not output_dir.is_dir():
+        raise NotADirectoryError(f"output path is not a directory: {output_dir}")
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
     target.write_text(checked_entry() + "\n", encoding="utf-8")
