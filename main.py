@@ -25,8 +25,13 @@ Hi [FirstName], floating this up — worth a quick look, or should I close the l
 SWAP GUIDE: [Trigger]=recent change; [PainPoint]=costly problem; [Result]=measured outcome."""
 
 
+REQUIRED_SECTIONS = ("SUBJECT", "OPENER:", "BODY:", "CTA:", "FOLLOW-UP", "SWAP GUIDE:")
+
+
 def checked_entry() -> str:
     assert 1 <= len(ENTRY) <= 1000, f"entry length {len(ENTRY)} outside 1..1000 gate"
+    for section in REQUIRED_SECTIONS:
+        assert section in ENTRY, f"entry is missing its {section} section"
     return ENTRY
 
 
